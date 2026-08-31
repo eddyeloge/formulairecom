@@ -1,0 +1,1173 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Application de Paiement</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #333;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            background: #0f3d5e;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+
+        header h1 {
+            margin-bottom: 12px;
+        }
+
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           METEO
+        ========================= */
+
+        .meteo-top {
+
+            background: linear-gradient(
+                135deg,
+                #4facfe,
+                #00c6ff
+            );
+
+            color: white;
+
+            padding: 25px;
+
+            text-align: center;
+        }
+
+
+        .meteo-top h2 {
+            margin-bottom: 10px;
+        }
+
+
+        .temperature {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 12px;
+        }
+
+
+        .meteo-details {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 20px;
+
+            margin-top: 18px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .meteo-item {
+
+            background:
+                rgba(255,255,255,0.20);
+
+            padding: 12px 20px;
+
+            border-radius: 10px;
+        }
+
+
+        /* =========================
+           CONTENEUR
+        ========================= */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 800px;
+
+            margin: 35px auto;
+        }
+
+
+        /* =========================
+           CARTE
+        ========================= */
+
+        .card {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0,0,0,0.10);
+        }
+
+
+        .card h2 {
+
+            text-align: center;
+
+            color: #0f3d5e;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* =========================
+           FORMULAIRE
+        ========================= */
+
+        form {
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+
+        label {
+
+            margin-top: 15px;
+
+            margin-bottom: 7px;
+
+            font-weight: bold;
+        }
+
+
+        input,
+        select {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 8px;
+
+            font-size: 16px;
+        }
+
+
+        input:focus,
+        select:focus {
+
+            outline: none;
+
+            border-color: #0f3d5e;
+
+            box-shadow:
+                0 0 0 2px
+                rgba(15,61,94,0.10);
+        }
+
+
+        /* =========================
+           BOUTON PAIEMENT
+        ========================= */
+
+        .payment-button {
+
+            margin-top: 25px;
+
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #0f3d5e;
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .payment-button:hover {
+
+            background: #092c44;
+        }
+
+
+        .payment-button:disabled {
+
+            background: #999;
+
+            cursor: not-allowed;
+        }
+
+
+        /* =========================
+           MESSAGE
+        ========================= */
+
+        #messagePaiement {
+
+            display: none;
+
+            margin-top: 20px;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            line-height: 1.8;
+        }
+
+
+        .success {
+
+            background: #d1fae5;
+
+            color: #065f46;
+
+            border-left:
+                5px solid #10b981;
+        }
+
+
+        .error {
+
+            background: #fee2e2;
+
+            color: #991b1b;
+
+            border-left:
+                5px solid #ef4444;
+        }
+
+
+        /* =========================
+           WHATSAPP
+        ========================= */
+
+        .whatsapp-button {
+
+            position: fixed;
+
+            right: 20px;
+
+            bottom: 20px;
+
+            background: #25D366;
+
+            color: white;
+
+            padding: 14px 20px;
+
+            border-radius: 50px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            font-size: 16px;
+
+            box-shadow:
+                0 5px 15px
+                rgba(0,0,0,0.25);
+
+            z-index: 9999;
+
+            transition: 0.3s;
+        }
+
+
+        .whatsapp-button:hover {
+
+            background: #1ebe5d;
+
+            transform: scale(1.08);
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            background: #0f3d5e;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 22px;
+
+            margin-top: 40px;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: 95%;
+            }
+
+
+            .card {
+                padding: 20px;
+            }
+
+
+            .temperature {
+                font-size: 40px;
+            }
+
+
+            .meteo-details {
+
+                flex-direction: column;
+
+                gap: 10px;
+            }
+
+
+            .whatsapp-button {
+
+                right: 15px;
+
+                bottom: 15px;
+
+                padding: 12px 16px;
+
+                font-size: 14px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    <header>
+
+        <h1>💳 Mon Application de Paiement</h1>
+
+        <nav>
+
+            <a href="#paiement">
+                💰 Effectuer un paiement
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         METEO
+    ========================= -->
+
+    <section class="meteo-top">
+
+        <h2>
+            🌤️ Météo actuelle
+        </h2>
+
+        <p>
+            📍 Bujumbura, Burundi
+        </p>
+
+
+        <div
+            class="temperature"
+            id="temperature"
+        >
+            -- °C
+        </div>
+
+
+        <p id="description">
+            Chargement de la météo...
+        </p>
+
+
+        <div class="meteo-details">
+
+            <div class="meteo-item">
+
+                💧 Humidité :
+
+                <strong>
+
+                    <span id="humidite">
+                        --
+                    </span>
+
+                    %
+
+                </strong>
+
+            </div>
+
+
+            <div class="meteo-item">
+
+                💨 Vent :
+
+                <strong>
+
+                    <span id="vent">
+                        --
+                    </span>
+
+                    km/h
+
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FORMULAIRE
+    ========================= -->
+
+    <main class="container">
+
+        <section
+            class="card"
+            id="paiement"
+        >
+
+            <h2>
+                💳 Formulaire de paiement
+            </h2>
+
+
+            <form id="paymentForm">
+
+
+                <!-- NOM -->
+
+                <label for="nom">
+                    Nom complet
+                </label>
+
+                <input
+                    type="text"
+                    id="nom"
+                    placeholder="Ex : Eddy Eloge"
+                    autocomplete="name"
+                    required
+                >
+
+
+                <!-- TELEPHONE -->
+
+                <label for="telephone">
+                    Numéro de téléphone
+                </label>
+
+                <input
+                    type="tel"
+                    id="telephone"
+                    placeholder="Ex : 79 123 456"
+                    autocomplete="tel"
+                    required
+                >
+
+
+                <!-- MONTANT -->
+
+                <label for="montant">
+                    Montant à payer (BIF)
+                </label>
+
+                <input
+                    type="number"
+                    id="montant"
+                    placeholder="Ex : 50000"
+                    min="1"
+                    step="1"
+                    required
+                >
+
+
+                <!-- MOTIF -->
+
+                <label for="motif">
+                    Motif du paiement
+                </label>
+
+                <select
+                    id="motif"
+                    required
+                >
+
+                    <option value="">
+                        -- Sélectionner --
+                    </option>
+
+                    <option value="Frais scolaires">
+                        Frais scolaires
+                    </option>
+
+                    <option value="Inscription">
+                        Inscription
+                    </option>
+
+                    <option value="Cotisation">
+                        Cotisation
+                    </option>
+
+                    <option value="Achat">
+                        Achat
+                    </option>
+
+                    <option value="Autre">
+                        Autre
+                    </option>
+
+                </select>
+
+
+                <!-- MODE DE PAIEMENT -->
+
+                <label for="mode">
+                    Mode de paiement
+                </label>
+
+                <select
+                    id="mode"
+                    required
+                >
+
+                    <option value="">
+                        -- Sélectionner --
+                    </option>
+
+                    <option value="Lumicash">
+                        📱 Lumicash
+                    </option>
+
+                    <option value="Econet">
+                        📱 Econet
+                    </option>
+
+                    <option value="Carte bancaire">
+                        💳 Carte bancaire
+                    </option>
+
+                    <option value="Espèces">
+                        💵 Espèces
+                    </option>
+
+                </select>
+
+
+                <!-- BOUTON -->
+
+                <button
+                    type="submit"
+                    class="payment-button"
+                    id="paymentButton"
+                >
+
+                    💰 Enregistrer le paiement
+
+                </button>
+
+            </form>
+
+
+            <!-- MESSAGE -->
+
+            <div
+                id="messagePaiement"
+            ></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         WHATSAPP
+    ========================= -->
+
+    <a
+        href="https://wa.me/25772278803"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="whatsapp-button"
+    >
+
+        💬 WhatsApp
+
+    </a>
+
+
+
+
+    <script>
+
+
+        /* ==================================================
+           CONFIGURATION GOOGLE SHEETS
+        ================================================== */
+
+        const GOOGLE_SCRIPT_URL =
+            "https://script.google.com/macros/s/AKfycbzfBMyOLCw7P1WFZQ415mPbhCBvDpNaXkrteNnKFmlwI3ZLkN3IGSI8ausdqmMVGG3P/exec";
+
+
+        /* ==================================================
+           FORMULAIRE
+        ================================================== */
+
+        const paymentForm =
+            document.getElementById(
+                "paymentForm"
+            );
+
+
+        const paymentButton =
+            document.getElementById(
+                "paymentButton"
+            );
+
+
+        const messagePaiement =
+            document.getElementById(
+                "messagePaiement"
+            );
+
+
+        paymentForm.addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+
+                /* =========================
+                   RECUPERATION DES DONNEES
+                ========================= */
+
+                const nom =
+                    document.getElementById(
+                        "nom"
+                    ).value.trim();
+
+
+                const telephone =
+                    document.getElementById(
+                        "telephone"
+                    ).value.trim();
+
+
+                const montant =
+                    document.getElementById(
+                        "montant"
+                    ).value;
+
+
+                const motif =
+                    document.getElementById(
+                        "motif"
+                    ).value;
+
+
+                const mode =
+                    document.getElementById(
+                        "mode"
+                    ).value;
+
+
+                /* =========================
+                   VERIFICATION URL
+                ========================= */
+
+                if (
+                    GOOGLE_SCRIPT_URL ===
+                    "TON_URL_GOOGLE_APPS_SCRIPT"
+                ) {
+
+                    afficherMessage(
+                        "❌ Vous devez d'abord remplacer la variable GOOGLE_SCRIPT_URL par l'URL de votre Google Apps Script.",
+                        false
+                    );
+
+                    return;
+                }
+
+
+                /* =========================
+                   DESACTIVER BOUTON
+                ========================= */
+
+                paymentButton.disabled = true;
+
+                paymentButton.textContent =
+                    "⏳ Enregistrement...";
+
+
+                /* =========================
+                   DONNEES
+                ========================= */
+
+                const paiement = {
+
+                    nom: nom,
+
+                    telephone: telephone,
+
+                    montant: montant,
+
+                    motif: motif,
+
+                    mode: mode
+
+                };
+
+
+                try {
+
+
+                    /* =========================
+                       ENVOI GOOGLE SHEETS
+                    ========================= */
+
+                    const response =
+                        await fetch(
+                            GOOGLE_SCRIPT_URL,
+                            {
+
+                                method: "POST",
+
+                                body:
+                                    JSON.stringify(
+                                        paiement
+                                    )
+
+                            }
+                        );
+
+
+                    const result =
+                        await response.json();
+
+
+                    if (result.success) {
+
+
+                        /* =========================
+                           SUCCES
+                        ========================= */
+
+                        afficherMessage(
+
+                            `
+                            <h3>
+                                ✅ Paiement enregistré
+                            </h3>
+
+                            <p>
+                                <strong>Nom :</strong>
+                                ${nom}
+                            </p>
+
+                            <p>
+                                <strong>Téléphone :</strong>
+                                ${telephone}
+                            </p>
+
+                            <p>
+                                <strong>Montant :</strong>
+                                ${montant} BIF
+                            </p>
+
+                            <p>
+                                <strong>Motif :</strong>
+                                ${motif}
+                            </p>
+
+                            <p>
+                                <strong>Mode :</strong>
+                                ${mode}
+                            </p>
+
+                            <p>
+                                ✅ Les données ont été enregistrées dans Google Sheets.
+                            </p>
+                            `,
+
+                            true
+                        );
+
+
+                        /* Vider le formulaire */
+
+                        paymentForm.reset();
+
+
+                    } else {
+
+
+                        afficherMessage(
+
+                            "❌ Erreur : " +
+                            result.message,
+
+                            false
+                        );
+
+                    }
+
+
+                } catch (error) {
+
+
+                    console.error(error);
+
+
+                    afficherMessage(
+
+                        `
+                        ❌ Impossible d'enregistrer
+                        le paiement.
+
+                        <br><br>
+
+                        Vérifiez l'URL Google Apps Script
+                        et le déploiement de votre application Web.
+                        `,
+
+                        false
+                    );
+
+
+                } finally {
+
+
+                    /* =========================
+                       REACTIVER BOUTON
+                    ========================= */
+
+                    paymentButton.disabled =
+                        false;
+
+                    paymentButton.textContent =
+                        "💰 Enregistrer le paiement";
+
+                }
+
+            }
+        );
+
+
+        /* ==================================================
+           MESSAGE
+        ================================================== */
+
+        function afficherMessage(
+            message,
+            succes
+        ) {
+
+            messagePaiement.style.display =
+                "block";
+
+
+            messagePaiement.innerHTML =
+                message;
+
+
+            if (succes) {
+
+                messagePaiement.className =
+                    "success";
+
+            } else {
+
+                messagePaiement.className =
+                    "error";
+
+            }
+
+        }
+
+
+        /* ==================================================
+           METEO
+        ================================================== */
+
+        async function chargerMeteo() {
+
+
+            const latitude =
+                -3.3614;
+
+
+            const longitude =
+                29.3599;
+
+
+            try {
+
+
+                const response =
+                    await fetch(
+
+                        "https://api.open-meteo.com/v1/forecast"
+                        +
+                        "?latitude=" +
+                        latitude
+                        +
+                        "&longitude=" +
+                        longitude
+                        +
+                        "&current="
+                        +
+                        "temperature_2m,"
+                        +
+                        "relative_humidity_2m,"
+                        +
+                        "wind_speed_10m,"
+                        +
+                        "weather_code"
+                        +
+                        "&timezone=Africa%2FBujumbura"
+
+                    );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Erreur météo"
+                    );
+
+                }
+
+
+                const data =
+                    await response.json();
+
+
+                const temperature =
+                    data.current
+                    .temperature_2m;
+
+
+                const humidite =
+                    data.current
+                    .relative_humidity_2m;
+
+
+                const vent =
+                    data.current
+                    .wind_speed_10m;
+
+
+                const code =
+                    data.current
+                    .weather_code;
+
+
+                document.getElementById(
+                    "temperature"
+                ).textContent =
+                    temperature + " °C";
+
+
+                document.getElementById(
+                    "humidite"
+                ).textContent =
+                    humidite;
+
+
+                document.getElementById(
+                    "vent"
+                ).textContent =
+                    vent;
+
+
+                document.getElementById(
+                    "description"
+                ).textContent =
+                    descriptionMeteo(code);
+
+
+            } catch (error) {
+
+
+                console.error(
+                    "Erreur météo :",
+                    error
+                );
+
+
+                document.getElementById(
+                    "description"
+                ).textContent =
+                    "❌ Météo indisponible";
+
+            }
+
+        }
+
+
+        /* ==================================================
+           DESCRIPTION METEO
+        ================================================== */
+
+        function descriptionMeteo(code) {
+
+
+            if (code === 0) {
+
+                return "☀️ Ciel dégagé";
+
+            }
+
+
+            if (
+                code === 1 ||
+                code === 2 ||
+                code === 3
+            ) {
+
+                return "⛅ Partiellement nuageux";
+
+            }
+
+
+            if (
+                code === 45 ||
+                code === 48
+            ) {
+
+                return "🌫️ Brouillard";
+
+            }
+
+
+            if (
+                code >= 51 &&
+                code <= 67
+            ) {
+
+                return "🌧️ Pluie";
+
+            }
+
+
+            if (
+                code >= 71 &&
+                code <= 77
+            ) {
+
+                return "❄️ Neige";
+
+            }
+
+
+            if (
+                code >= 80 &&
+                code <= 82
+            ) {
+
+                return "🌦️ Averses";
+
+            }
+
+
+            if (code >= 95) {
+
+                return "⛈️ Orage";
+
+            }
+
+
+            return "🌤️ Conditions inconnues";
+
+        }
+
+
+        /* ==================================================
+           CHARGEMENT INITIAL
+        ================================================== */
+
+        chargerMeteo();
+
+
+        /* Actualiser toutes les 10 minutes */
+
+        setInterval(
+            chargerMeteo,
+            600000
+        );
+
+
+    </script>
+
+</body>
+
+</html>
+
